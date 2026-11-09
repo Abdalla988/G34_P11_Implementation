@@ -1,0 +1,13 @@
+# PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
+# Default GA settings used in the main comparison (EAConfig fields).
+[ea]
+population_size = 60
+max_evaluations = 20000   # evaluation units (full + delta/15)
+crossover_rate = 0.9
+mutation_rate = 0.02
+tournament_k = 3
+elitism = 2
+perm_crossover = "ox"
+use_repair = true
+seed_fraction = 1.0
+local_search = false

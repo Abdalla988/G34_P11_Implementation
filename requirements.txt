@@ -1,0 +1,13 @@
+# PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
+# Core (algorithms and tests)
+numpy>=1.26
+pytest>=8
+# Experiments and figures
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+tabulate>=0.9
+# Optional: HTML calendar and terminal screenshots (needs a Chrome/Chromium binary)
+playwright>=1.40
+# Report build (reference_report/build_report.py)
+python-docx>=1.1
