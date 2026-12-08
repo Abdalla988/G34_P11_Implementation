@@ -45,7 +45,7 @@ def best(fn):
 def main():
     rows = []
     for n in (8, 12, 16, 20):
-        inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s1.json")
+        inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s1.json")
         codec, rng, ev = Codec(inst), np.random.default_rng(0), Evaluator(inst)
         a, b = seeded(codec, rng), seeded(codec, rng)
         full = best(lambda: ev(codec.decode(a)))

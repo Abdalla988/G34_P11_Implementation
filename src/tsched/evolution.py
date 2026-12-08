@@ -35,6 +35,7 @@ from dataclasses import dataclass, field, asdict
 import numpy as np
 
 from .constraints import Evaluator, Evaluation, evaluate
+from .selection import Selector
 from .fastls import slot_local_search
 from .instance import Instance
 from .operators import crossover, mutate, repair, seeded
@@ -50,7 +51,9 @@ class EAConfig:
     max_generations: int = 10**9
     crossover_rate: float = 0.9
     mutation_rate: float = 0.02          # per gene
+    selection: str = "tournament"        # tournament, roulette, roulette_sigma, roulette_rank, sus
     tournament_k: int = 3
+    rank_pressure: float = 1.7           # linear-ranking pressure s for roulette_rank
     elitism: int = 2
     perm_crossover: str = "ox"           # "ox" or "pmx"
     use_repair: bool = True
@@ -129,7 +132,16 @@ def orientation_descent(c: Chromosome, ev: Evaluation, codec: Codec,
     return c, ev, improved
 
 
-def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1) -> RunResult:
+def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1,
+           on_progress=None, should_stop=None) -> RunResult:
+    """Run the GA (cfg.local_search False) or the MA (cfg.local_search True).
+
+    on_progress: optional callback that receives one history record per logged
+                 generation (used by the GUI to draw the live convergence curve).
+    should_stop: optional callable; when it returns True the run ends at the next
+                 budget check and returns the best schedule found so far.
+    Neither hook draws random numbers, so results stay reproducible from the seed.
+    """
     rng = np.random.default_rng(cfg.seed)
     codec = Codec(inst)
     evaluator = Evaluator(inst)
@@ -140,6 +152,8 @@ def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1) -> RunResult:
 
     def out_of_budget():
         if units() >= cfg.max_evaluations:
+            return True
+        if should_stop is not None and should_stop():
             return True
         return cfg.time_limit is not None and time.perf_counter() - t0 >= cfg.time_limit
 
@@ -164,6 +178,8 @@ def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1) -> RunResult:
                         "best_penalty": float(pens[bi]), "mean_penalty": float(pens.mean()),
                         "best_hard": fit[bi].hard_total, "best_soft": fit[bi].soft_total,
                         "feasible_share": float(np.mean([e.hard_total == 0 for e in fit]))})
+        if on_progress is not None:
+            on_progress(history[-1])
 
     log()
     while not out_of_budget() and gen < cfg.max_generations:
@@ -171,11 +187,10 @@ def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1) -> RunResult:
         order = np.argsort([e.penalty for e in fit])
         new_pop = [pop[i].copy() for i in order[:cfg.elitism]]
         new_fit = [fit[i] for i in order[:cfg.elitism]]
+        selector = Selector([e.penalty for e in fit], cfg.selection, rng, cfg.tournament_k,
+                            cfg.rank_pressure, 2 * (cfg.population_size - cfg.elitism))
         while len(new_pop) < cfg.population_size and not out_of_budget():
-            def tsel():
-                idx = rng.choice(len(pop), cfg.tournament_k, replace=False)
-                return pop[min(idx, key=lambda i: fit[i].penalty)]
-            p1, p2 = tsel(), tsel()
+            p1, p2 = pop[selector.pick()], pop[selector.pick()]
             child = (crossover(p1, p2, rng, cfg.perm_crossover)
                      if rng.random() < cfg.crossover_rate else p1.copy())
             mutate(child, cfg.mutation_rate, rng)
@@ -220,7 +235,8 @@ def run_ea(inst: Instance, cfg: EAConfig, log_every: int = 1) -> RunResult:
 
 def random_search(inst: Instance, time_limit: float | None = None,
                   max_evaluations: int = 20_000, seed: int = 0,
-                  use_repair: bool = True, seed_fraction: float = 1.0) -> RunResult:
+                  use_repair: bool = True, seed_fraction: float = 1.0,
+                  on_progress=None, should_stop=None) -> RunResult:
     """Best of many random repaired chromosomes (seeded like the GA's initial population)
     under the same evaluation budget: the equal-effort random baseline."""
     rng = np.random.default_rng(seed)
@@ -231,6 +247,8 @@ def random_search(inst: Instance, time_limit: float | None = None,
     history = []
     while evaluator.count < max_evaluations and (
             time_limit is None or time.perf_counter() - t0 < time_limit):
+        if should_stop is not None and should_stop():
+            break
         c = seeded(codec, rng) if rng.random() < seed_fraction else codec.random(rng)
         if use_repair:
             repair(c, codec, rng)
@@ -244,6 +262,8 @@ def random_search(inst: Instance, time_limit: float | None = None,
                             "best_penalty": best_ev.penalty, "mean_penalty": None,
                             "best_hard": best_ev.hard_total,
                             "best_soft": best_ev.soft_total, "feasible_share": None})
+            if on_progress is not None:
+                on_progress(history[-1])
     sched = codec.decode(best)
     return RunResult("RandomSearch", best, sched, evaluate(inst, sched, True),
                      evaluator.count, 0, time.perf_counter() - t0, history,
