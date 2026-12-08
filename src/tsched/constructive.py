@@ -284,7 +284,15 @@ class BacktrackResult:
 
 def backtracking_search(inst: Instance, node_limit: int = 500_000,
                         time_limit: float = 60.0, branch_and_bound: bool = True,
-                        evaluate_fn=None) -> BacktrackResult:
+                        evaluate_fn=None, on_improve=None,
+                        should_stop=None) -> BacktrackResult:
+    """Two-level backtracking (see the module docstring).
+
+    on_improve:  optional callback(seconds, nodes, penalty) called whenever a better
+                 complete schedule is found (used by the GUI).
+    should_stop: optional callable; when it returns True the search stops and
+                 returns the best schedule found so far.
+    """
     from .constraints import evaluate
     evaluate_fn = evaluate_fn or (lambda sch: evaluate(inst, sch))
     base = circle_method(inst.n)
@@ -320,6 +328,8 @@ def backtracking_search(inst: Instance, node_limit: int = 500_000,
             best["sched"] = cur.copy()
             stats["imp"].append((round(time.perf_counter() - t0, 4), stats["nodes"],
                                  ev.penalty))
+            if on_improve is not None:
+                on_improve(*stats["imp"][-1])
         if not branch_and_bound:
             stats["stop"] = True
 
@@ -346,7 +356,9 @@ def backtracking_search(inst: Instance, node_limit: int = 500_000,
         vals.sort(key=lambda x: x[0])
         for _, h, a, sl, o, soft in vals:
             stats["nodes"] += 1
-            if stats["nodes"] >= node_limit or time.perf_counter() - t0 > time_limit:
+            if (stats["nodes"] >= node_limit or time.perf_counter() - t0 > time_limit
+                    or (should_stop is not None and stats["nodes"] % 256 == 0
+                        and should_stop())):
                 stats["stop"] = True
                 return
             if branch_and_bound and st.cost_mono + soft >= best["pen"]:

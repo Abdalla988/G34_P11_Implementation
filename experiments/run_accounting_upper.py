@@ -36,7 +36,7 @@ DELTA_COST = 1 / 40
 
 def task(a):
     rate, n, iseed, seed = a
-    inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s{iseed}.json")
+    inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s{iseed}.json")
     r = run_ea(inst, EAConfig(max_evaluations=UNITS[n], seed=seed, mutation_rate=rate,
                               local_search=True, delta_cost=DELTA_COST))
     row = {"algorithm": "MA-tuned-dc40", "mutation_rate": rate, "delta_cost": DELTA_COST,

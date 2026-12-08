@@ -47,7 +47,7 @@ DELTA_COST = 0.25
 def measure_costs():
     rows = []
     for n in SIZES:
-        inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s1.json")
+        inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s1.json")
         codec, rng, ev = Codec(inst), np.random.default_rng(0), Evaluator(inst)
         a, b = seeded(codec, rng), seeded(codec, rng)
         k = 1500
@@ -77,7 +77,7 @@ def measure_costs():
 
 def task(a):
     label, rate, n, iseed, seed = a
-    inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s{iseed}.json")
+    inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s{iseed}.json")
     r = run_ea(inst, EAConfig(max_evaluations=UNITS[n], seed=seed, mutation_rate=rate,
                               local_search=True, delta_cost=DELTA_COST))
     row = {"algorithm": label, "mutation_rate": rate, "delta_cost": DELTA_COST, "n": n,

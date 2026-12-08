@@ -50,7 +50,7 @@ def tune_task(a):
 
 def test_task(a):
     algo, rate, n, iseed, seed = a
-    inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s{iseed}.json")
+    inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s{iseed}.json")
     r = run_ea(inst, EAConfig(max_evaluations=UNITS[n], seed=seed, mutation_rate=rate,
                               local_search=(algo == "MA")))
     row = {"algorithm": algo + "-tuned", "mutation_rate": rate, "n": n,
