@@ -59,7 +59,7 @@ def main():
     runs = pd.read_csv(ROOT / "results/main_comparison/runs.csv")
     SHOTS.mkdir(parents=True, exist_ok=True)
     n, iseed = 12, 1
-    inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s{iseed}.json")
+    inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s{iseed}.json")
     record = {}
     for algo in ("MA", "GA"):
         seed, recorded = median_seed(runs, algo, n, iseed)

@@ -4,10 +4,10 @@ PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026
 Not for submission as assessed student work.
 
 Examples (from the project root, with src on PYTHONPATH or after `pip install -e .`):
-  python -m tsched instance --n 12 --seed 1 --out configs/instances/league_n12_s1.json
-  python -m tsched run --instance configs/instances/league_n12_s1.json --algo ma \\
+  python -m tsched instance --n 12 --seed 1 --out data/instances/league_n12_s1.json
+  python -m tsched run --instance data/instances/league_n12_s1.json --algo ma \\
          --config configs/ma_default.toml --seed 3 --out results/runs/demo_ma
-  python -m tsched validate --instance configs/instances/league_n12_s1.json \\
+  python -m tsched validate --instance data/instances/league_n12_s1.json \\
          --schedule results/runs/demo_ma/schedule.csv
 """
 from __future__ import annotations
@@ -49,6 +49,8 @@ def _ea_config(a) -> EAConfig:
         cfg.time_limit = a.time_limit
     if a.units is not None:
         cfg.max_evaluations = a.units
+    if getattr(a, "selection", None):
+        cfg.selection = a.selection
     if a.algo == "ma":
         cfg.local_search = True
     elif a.algo == "ga":
@@ -168,6 +170,9 @@ def main(argv=None):
             q.add_argument("--seed", type=int, default=0)
             q.add_argument("--time-limit", type=float, default=None,
                            help="wall-clock cap (backtracking limit, optional for EAs)")
+            q.add_argument("--selection", default=None,
+                           choices=["tournament", "roulette", "roulette_sigma", "roulette_rank", "sus"],
+                           help="parent selection method of the GA and MA")
             q.add_argument("--units", type=float, default=None,
                            help="EA/random-search budget in evaluation units")
             q.add_argument("--node-limit", type=int, default=2_000_000)

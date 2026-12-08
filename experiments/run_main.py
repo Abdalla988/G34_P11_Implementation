@@ -4,7 +4,7 @@ PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026
 Not for submission as assessed student work.
 
 Design
-- Instances: configs/instances/league_n{8,12,16,20}_s{1,2}.json (8 instances).
+- Instances: data/instances/league_n{8,12,16,20}_s{1,2}.json (8 instances).
 - Equal evaluation-unit budget per instance size for RandomSearch, GA and MA
   (full evaluations + delta evaluations / 15; the 1/15 charge is uncertain, see
   src/tsched/evolution.py and experiments E4/E5):
@@ -49,7 +49,7 @@ OUT = ROOT / "results" / "main_comparison"
 
 def task(args):
     algo, n, iseed, seed, T = args
-    inst = Instance.from_json(ROOT / f"configs/instances/league_n{n}_s{iseed}.json")
+    inst = Instance.from_json(ROOT / f"data/instances/league_n{n}_s{iseed}.json")
     t0 = time.perf_counter()
     hist = None
     extra = {}

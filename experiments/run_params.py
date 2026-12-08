@@ -3,7 +3,7 @@
 PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
 Not for submission as assessed student work.
 
-Instance: configs/instances/league_n12_s1.json, budget 20,000 evaluation units,
+Instance: data/instances/league_n12_s1.json, budget 20,000 evaluation units,
 10 seeds per configuration. Each configuration changes exactly one setting of the
 default GA or MA (configs/ga_default.toml, configs/ma_default.toml).
 Output: results/parameter_study/runs.csv
@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from tsched.evolution import EAConfig, run_ea   # noqa: E402
 from tsched.instance import Instance            # noqa: E402
 
-INSTANCE = ROOT / "configs/instances/league_n12_s1.json"
+INSTANCE = ROOT / "data/instances/league_n12_s1.json"
 UNITS = 20_000
 SEEDS = list(range(1, 11))
 # (group, label, overrides)
