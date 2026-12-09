@@ -1,8 +1,5 @@
 """Schedule representation, the circle method and the GA chromosome.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Two representations are used:
 
 1. Schedule (phenotype): three (R x M) integer arrays

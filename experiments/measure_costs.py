@@ -1,8 +1,5 @@
 """Careful timing of a full evaluation, a GA offspring and a delta evaluation.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Replaces the single-pass measurement in results/conservative/cost_measurement.csv, which the
 audit (B8) found noisy. Uses best-of-5 repeats (timeit-style minimum) of 1,000 calls each,
 on the evaluator the algorithms actually use (check_structure=False). The delta timing

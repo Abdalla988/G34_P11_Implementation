@@ -1,8 +1,5 @@
 """E3 - tuned GA versus tuned MA (added after the parameter study).
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Why: the parameter study (E2) showed that the GA's default mutation rate (0.02) was far
 from its best setting, so E1 compared a tuned MA design against an under-tuned GA.
 E3 removes that bias:

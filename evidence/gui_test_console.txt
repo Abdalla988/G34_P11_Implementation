@@ -1,0 +1,48 @@
+T01 PASS Press Run before any league exists -> No league yet
+T02 PASS Generate with number of teams = '7' (odd number) -> The number of teams must be even. For an odd league, add a bye team.
+T03 PASS Generate with number of teams = 'abc' (not a number) -> 'Number of teams' must be a number, not 'abc'.
+T04 PASS Generate with number of teams = '2' (below range) -> 'Number of teams' must be between 4 and 24 (got 2).
+T05 PASS Generate with number of teams = '40' (above range) -> 'Number of teams' must be between 4 and 24 (got 40).
+T06 PASS Generate with closure rate 0.9 (out of range) -> 'Ground closure rate' must be between 0 and 0.2 (got 0.9).
+T07 PASS Generate league with 8 teams, seed 1 -> 8 teams, 14 rounds listed
+T08 PASS Save this league (.json) -> 1498 bytes
+T09 PASS Load instance file (the file just saved) -> 8 teams loaded
+T10 PASS Load a file that is not an instance -> Cannot load instance
+T11 PASS Load data/instances/league_n8_s1.json -> league_n8_s1
+T12 PASS Run with Budget = 'ten' (invalid) -> 'Budget' must be a number, not 'ten'.
+T13 PASS Run with Population size = '1' (invalid) -> 'Population size' must be between 4 and 500 (got 1).
+T14 PASS Run with Mutation rate = '1.5' (invalid) -> 'Mutation rate' must be between 0 and 1 (got 1.5).
+T15 PASS Run with Crossover rate = '-0.1' (invalid) -> 'Crossover rate' must be between 0 and 1 (got -0.1).
+T16 PASS Run with Local-search probability = '2' (invalid) -> 'Local-search probability' must be between 0 and 1 (got 2.0).
+T17 PASS Run with Random seed = 'x' (invalid) -> 'Random seed' must be a number, not 'x'.
+T18 PASS Run with Time limit = '0' (invalid) -> 'Time limit' must be between 0.1 and 300 (got 0.0).
+T19 PASS Run Memetic algorithm (MA) on league_n8_s1 -> penalty 24.27, feasible True, 0.99 s
+T20 PASS Run Genetic algorithm (GA) on league_n8_s1 -> penalty 37.40, feasible True, 4.35 s
+T21 PASS Run Backtracking search on league_n8_s1 -> penalty 35.50, feasible True, 1.00 s
+T22 PASS Run Random search on league_n8_s1 -> penalty 49.02, feasible True, 3.88 s
+T23 PASS Run Greedy constructor on league_n8_s1 -> penalty 1039.38, feasible False, 0.00 s
+T24 PASS Run Baseline schedule (Berger table) on league_n8_s1 -> penalty 6050.31, feasible False, 0.00 s
+T25 PASS GA with parent selection = tournament -> penalty 37.40
+T26 PASS GA with parent selection = roulette -> penalty 34.19
+T27 PASS GA with parent selection = roulette_sigma -> penalty 43.40
+T28 PASS GA with parent selection = roulette_rank -> penalty 46.23
+T29 PASS GA with parent selection = sus -> penalty 43.44
+T30 PASS GA with permutation crossover = pmx -> penalty 30.90
+T31 PASS Run the GA twice with the same seed (5) -> 31.6042 and 31.6042
+T32 PASS Tick 'Measure peak memory' and run the GA -> 0.63 MB
+T33 PASS While a run is in progress -> Run=disabled, Stop=normal, 31 points
+T34 PASS Press Run while a run is in progress -> Still running
+T35 PASS Press Stop during a long run (budget 200,000) -> stopped after 0.5 s, penalty 36.46
+T36 PASS Export schedule (.csv) -> 57 lines
+T37 PASS Export summary (.json) -> keys: instance, algorithm, seconds, memory_mb, parameters
+T38 PASS Open the Schedule tab after an MA run -> 56 rows
+T39 PASS Filter 'Show' = Team C -> 14 rows
+T40 PASS Open calendar in browser (.html) -> 9527 bytes
+T41 PASS Show the baseline schedule (has hard violations) -> 9 rows marked, 6 hard violations
+T42 PASS Run comparison with only one algorithm ticked -> Nothing to compare
+T43 PASS Runs per algorithm = 0 -> 'Runs per algorithm' must be between 1 and 30 (got 0).
+T44 PASS Export table before any comparison -> Nothing to export
+T45 PASS Run comparison: six algorithms, 3 runs each -> MA 25.1, GA 35.0, Backtracking 35.5, Random search 45.8, Greedy 1039.4, Baseline 6050.3
+T46 PASS Export table (.csv) -> 7 lines
+T47 PASS Export chart (.png) -> 175073 bytes
+47 of 47 passed

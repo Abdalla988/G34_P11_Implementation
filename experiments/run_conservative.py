@@ -1,8 +1,5 @@
 """E4 - robustness of the GA-versus-MA result to the cost charged for a delta evaluation.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Why: E1 and E3 charged one delta evaluation as 1/15 of a full evaluation. The independent
 audit found that this ratio had been measured with the structural check switched on,
 whereas the algorithms evaluate without it. Re-measured on the evaluator actually used

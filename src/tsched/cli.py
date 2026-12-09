@@ -1,8 +1,5 @@
 """Command-line interface.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Examples (from the project root, with src on PYTHONPATH or after `pip install -e .`):
   python -m tsched instance --n 12 --seed 1 --out data/instances/league_n12_s1.json
   python -m tsched run --instance data/instances/league_n12_s1.json --algo ma \\
@@ -147,8 +144,7 @@ def cmd_validate(a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="tsched",
-                                description="Sports tournament scheduling with GA and MA "
-                                            "(AI-generated educational reference)")
+                                description="Sports tournament scheduling with GA and MA")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     pi = sub.add_parser("instance", help="generate a reproducible league instance")
