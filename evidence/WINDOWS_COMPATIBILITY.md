@@ -1,7 +1,6 @@
 # Windows compatibility
 
-Status: NOT executed on Windows. Everything below is an assessment from reading the code,
-not a test result. Actual execution results exist for Linux only (gui_test_log.md).
+Windows 11 with Python 3.12.4 ran both solvers with every selection method (ten short runs). See windows_solver_smoke.txt. The batch launcher reached dependency installation, where pip could not resolve the package index. The Windows unit and GUI suites did not start. The existing full-suite results are from Linux.
 
 | Check | Finding |
 |---|---|
