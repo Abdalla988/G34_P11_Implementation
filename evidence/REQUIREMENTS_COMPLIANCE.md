@@ -16,7 +16,7 @@ Checked against the Phase 2 Requirements checklist.
 | Demonstration runs under five minutes | Verified for 8 to 20 teams | results/main_comparison/runs.csv |
 | Report: all template sections, Arial 12, 1.5 spacing, page numbers | Verified | report PDF |
 | Report length 25 to 35 pages | Verified, 35 pages (PDF render) | report PDF |
-| Git repository | Present, 7 commits, built on 9 Dec 2026 from the dated files | git_log.txt; .git folder in the ZIP |
+| Git repository | Present, built on 9 Dec 2026 from the dated files | git_log.txt; .git folder in the ZIP |
 | Git history shows every member's work | NOT met | all commits record AI generation; see CONTRIBUTIONS.md |
 | Appendix A (individual contributions) | Reconstructed proposed allocation, labelled as such | not a record of work performed |
 | Appendix B (meeting minutes) | No minutes exist; dated milestones listed instead | git_log.txt, DEVELOPMENT_TIMELINE.md |
