@@ -1,0 +1,12 @@
+Windows-11-10.0.26300-SP0 3.12.4
+algorithm,selection,completed_generations,penalty
+GA,tournament,16,43.58333333333333
+GA,roulette,16,56.645833333333336
+GA,roulette_sigma,16,47.91666666666667
+GA,roulette_rank,16,48.625
+GA,sus,16,55.020833333333336
+MA,tournament,1,37.875
+MA,roulette,2,40.0625
+MA,roulette_sigma,1,33.33333333333333
+MA,roulette_rank,1,33.33333333333333
+MA,sus,1,33.541666666666664
