@@ -3,7 +3,11 @@
 Compiled on 9 December 2026 from the project records that exist: the dated source files,
 the Phase 1 report, the Phase 1 feedback sheet and the AI declarations.
 
-## What the records verify
+## Group 34 contribution statement
+
+According to the submitting team member, Abdelrahman Waheed, Abdalla Hassan, Abdelrahman Amr, Ali Amr and Malak Waleed contributed equally to the project overall. The submitting member disputes the author attribution in the reconstructed Git history. Individual commit authorship remains unconfirmed.
+
+## Attribution in the original project records
 
 | Date | Work | Produced by | Record |
 |---|---|---|---|
@@ -32,7 +36,7 @@ themselves and are left open in Appendices A and B of the report.
 
 - Individual Phase 2 contributions of the five members.
 - Meeting dates, attendees and decisions.
-- Execution of the GUI on Windows (tested on Linux only, see gui_test_log.md).
+- Execution of the GUI on Windows (see WINDOWS_COMPATIBILITY.md for the setup attempt and solver runs).
 
 ## Reconstructed proposed allocation (Phase 2)
 
