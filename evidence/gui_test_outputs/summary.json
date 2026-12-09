@@ -1,0 +1,41 @@
+{
+  "instance": "league_n8_s1",
+  "algorithm": "MA",
+  "seconds": 1.041,
+  "memory_mb": null,
+  "parameters": {
+    "budget": 2500.0,
+    "population": 60,
+    "mutation_rate": 0.02,
+    "crossover_rate": 0.9,
+    "ls_prob": 0.5,
+    "seed": 1,
+    "time_limit": 1.0,
+    "perm_crossover": "ox",
+    "selection": "tournament"
+  },
+  "evaluation": {
+    "penalty": 24.270833333333332,
+    "hard_total": 0,
+    "soft_total": 24.270833333333332,
+    "H1_completeness": 0,
+    "H2_team_clash": 0,
+    "H3_venue_conflict": 0,
+    "H4_blackout": 0,
+    "H5_min_rest": 0,
+    "H6_slot_capacity": 0,
+    "S1_rest_deficit_days": 1.8958333333333333,
+    "S2_rest_mismatch_days": 0.375,
+    "S3_slot_spread": 2.0,
+    "S4_breaks": 18,
+    "mean_rest_hours": 129.32692307692307,
+    "min_rest_hours": 54.0,
+    "rest_spread_hours": 4.076923076923066,
+    "feasible": true
+  },
+  "iterations": 3,
+  "iteration_name": "generations",
+  "full evaluations": 731,
+  "delta evaluations": 26684,
+  "local-search calls": 75
+}
