@@ -1,8 +1,5 @@
 """Genetic operators, repair and local-search moves on the chromosome.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Permutation genes (team_perm, round_order) use order-based crossovers that always
 return permutations: OX (order crossover) or PMX (partially mapped crossover).
 Orientation and slot genes use row-wise uniform crossover: each base round (flip) or

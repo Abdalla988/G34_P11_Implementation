@@ -1,8 +1,5 @@
 """E5 - the other side of the delta-cost bracket (tuned MA only).
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 E4 charged a delta evaluation 1/4 of a full evaluation, the cost ratio against the bare
 evaluator, which is the harshest view for the MA. The audit also noted the opposite bias:
 units ignore the GA's per-offspring cost of crossover, mutation and repair. Measured

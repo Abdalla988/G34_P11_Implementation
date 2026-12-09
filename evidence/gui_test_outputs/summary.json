@@ -1,7 +1,7 @@
 {
   "instance": "league_n8_s1",
   "algorithm": "MA",
-  "seconds": 1.041,
+  "seconds": 1.0115,
   "memory_mb": null,
   "parameters": {
     "budget": 2500.0,
