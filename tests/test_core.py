@@ -273,3 +273,38 @@ def test_instance_json_round_trip(tmp_path):
 def test_generator_never_closes_a_ground_in_both_mirrored_rounds(n, seed):
     from tsched.instance import mirrored_blackout_pairs
     assert mirrored_blackout_pairs(make_instance(n, seed=seed)) == []
+
+
+# ---------------------------------------------------------------- parent selection
+def test_wheel_probabilities_sum_to_one_and_favour_low_penalty():
+    from tsched.selection import wheel_probabilities
+    pen = np.array([10.0, 20.0, 40.0, 1030.0])
+    for method in ("roulette", "roulette_sigma", "roulette_rank", "sus"):
+        p = wheel_probabilities(pen, method)
+        assert abs(p.sum() - 1.0) < 1e-12
+        assert p[0] >= p[1] >= p[2] >= p[3]
+        assert p[0] > p[3]
+
+
+def test_rank_roulette_matches_hand_calculation():
+    from tsched.selection import wheel_probabilities
+    # mu = 4, s = 2: p = 2 r / (mu (mu - 1)) = r / 6 for ranks 0..3
+    p = wheel_probabilities(np.array([5.0, 7.0, 9.0, 11.0]), "roulette_rank", pressure=2.0)
+    assert np.allclose(p, [3 / 6, 2 / 6, 1 / 6, 0.0])
+
+
+def test_sus_gives_expected_copies():
+    from tsched.selection import sus_pool
+    probs = np.array([0.5, 0.25, 0.25])
+    counts = np.bincount(sus_pool(probs, 8, np.random.default_rng(0)), minlength=3)
+    assert list(counts) == [4, 2, 2]          # SUS: copies within one of n * p_i
+
+
+def test_every_selection_method_runs_and_is_reproducible():
+    from tsched.selection import METHODS
+    inst = make_instance(8, seed=1)
+    for method in METHODS:
+        a = run_ea(inst, EAConfig(max_evaluations=600, seed=4, selection=method))
+        b = run_ea(inst, EAConfig(max_evaluations=600, seed=4, selection=method))
+        assert a.evaluation.penalty == b.evaluation.penalty
+        assert a.evaluation.H1_completeness == 0 and a.evaluation.H2_team_clash == 0
