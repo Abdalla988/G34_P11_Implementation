@@ -1,0 +1,5 @@
+evidence/git_log.txt
+evidence/git_log_full.txt
+evidence/git_shortlog.txt
+__pycache__/
+.pytest_cache/
