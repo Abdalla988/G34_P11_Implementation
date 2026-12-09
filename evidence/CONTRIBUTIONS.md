@@ -1,0 +1,35 @@
+# Contribution record (Group 34, Project 11)
+
+Compiled on 9 December 2026 from the project records that exist: the dated source files,
+the Phase 1 report, the Phase 1 feedback sheet and the AI declarations.
+
+## What the records verify
+
+| Date | Work | Produced by | Record |
+|---|---|---|---|
+| 9 Nov 2026 | Python package tsched, unit tests, instances, experiments E1 to E5 and results | Generative AI (Claude Opus 5.5) | File dates in the project archive; Git commit 1; Appendix D |
+| 11 Nov 2026 | Phase 1 report draft | Generative AI (Claude Opus 5.5) | Phase 1 report, Appendix B |
+| 8 Dec 2026 | GUI, main.py, E6, E7, README, user manual, Phase 2 report draft | Generative AI (Claude Fable 5.2) | Git commit 2; Appendix D |
+| 9 Dec 2026 | Roulette-wheel selection, E8, automated GUI test, evidence folder | Generative AI (Claude Fable 5.2) | Git commits 3 and 4; Appendix D |
+
+## Team members
+
+| Member | Student ID | Verified from records |
+|---|---|---|
+| Abdelrahman Waheed (team leader) | 251842 | Phase 1 paper allocation: Nemhauser and Trick (1998); Van Bulck and Goossens (2023) |
+| Abdalla Hassan | 252212 | Phase 1 paper allocation: Rosati et al. (2022); Régin (2001) |
+| Abdelrahman Amr | 254083 | Phase 1 paper allocation: Kirkpatrick et al. (1983); Khelifa et al. (2021) |
+| Ali Amr | 252680 | Phase 1 paper allocation: Verduin et al. (2023); Krasnogor and Smith (2005) |
+| Malak Waleed | 252304 | Phase 1 paper allocation: Kuramata et al. (2022); Van Bulck et al. (2024) |
+
+The Phase 1 report lists these allocations as "proposed", and the Phase 1 feedback asked the
+team to state what each person really did. No record available to this compilation (no
+commit by a member, no meeting minutes, no task log) verifies an individual contribution
+to the Phase 2 code, experiments or report. Those entries must come from the members
+themselves and are left open in Appendices A and B of the report.
+
+## Not verified
+
+- Individual Phase 2 contributions of the five members.
+- Meeting dates, attendees and decisions.
+- Execution of the GUI on Windows (tested on Linux only, see gui_test_log.md).
