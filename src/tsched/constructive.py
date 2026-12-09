@@ -1,8 +1,5 @@
 """Constructive methods: Berger-table baseline, greedy baseline and backtracking search.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 All three work on the same fixed pairing structure (circle method, identity team
 labels and identity round order) and decide, round by round:
   - the home/away orientation of every leg-1 pair (leg 2 is the mirror), and

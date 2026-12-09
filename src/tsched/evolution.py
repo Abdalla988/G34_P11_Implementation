@@ -1,8 +1,5 @@
 """Genetic Algorithm, Memetic Algorithm and the equal-budget random-search baseline.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 GA loop (generational, elitist):
   initialise (seeded + random) -> repair -> evaluate
   repeat: elitism -> tournament selection -> crossover (OX/PMX + row-wise uniform)

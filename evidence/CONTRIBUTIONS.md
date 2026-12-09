@@ -10,7 +10,7 @@ the Phase 1 report, the Phase 1 feedback sheet and the AI declarations.
 | 9 Nov 2026 | Python package tsched, unit tests, instances, experiments E1 to E5 and results | Generative AI (Claude Opus 5.5) | File dates in the project archive; Git commit 1; Appendix D |
 | 11 Nov 2026 | Phase 1 report draft | Generative AI (Claude Opus 5.5) | Phase 1 report, Appendix B |
 | 8 Dec 2026 | GUI, main.py, E6, E7, README, user manual, Phase 2 report draft | Generative AI (Claude Fable 5.2) | Git commit 2; Appendix D |
-| 9 Dec 2026 | Roulette-wheel selection, E8, automated GUI test, evidence folder | Generative AI (Claude Fable 5.2) | Git commits 3 to 5; Appendix D |
+| 9 Dec 2026 | Roulette-wheel selection, E8, automated GUI test, evidence folder | Generative AI (Claude Fable 5.2) | Git commits 3 to 6; Appendix D |
 
 ## Team members
 
@@ -33,3 +33,16 @@ themselves and are left open in Appendices A and B of the report.
 - Individual Phase 2 contributions of the five members.
 - Meeting dates, attendees and decisions.
 - Execution of the GUI on Windows (tested on Linux only, see gui_test_log.md).
+
+## Reconstructed proposed allocation (Phase 2)
+
+Derived from the Phase 1 allocation and the module structure. It is a proposed split of
+review responsibility, NOT a record of work performed.
+
+| Member | Code to review | Experiments | Report sections |
+|---|---|---|---|
+| Abdelrahman Waheed | constructive.py (backtracking), main.py | E7 | 1, 2, 7 |
+| Abdalla Hassan | constraints.py, instance.py, baselines | E4, E5 | 3.1, 4 |
+| Abdelrahman Amr | operators.py, selection.py | E2, E8 | 3.2 |
+| Ali Amr | fastls.py, evolution.py | E1, E3 | 3.3, 5 |
+| Malak Waleed | gui.py, report_io.py, user manual | E6, GUI test | 6, appendices |

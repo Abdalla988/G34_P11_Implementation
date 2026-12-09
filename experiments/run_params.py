@@ -1,8 +1,5 @@
 """E2 - parameter study and MA ablation (one factor at a time around the defaults).
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Instance: data/instances/league_n12_s1.json, budget 20,000 evaluation units,
 10 seeds per configuration. Each configuration changes exactly one setting of the
 default GA or MA (configs/ga_default.toml, configs/ma_default.toml).

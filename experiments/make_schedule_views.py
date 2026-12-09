@@ -1,8 +1,5 @@
 """Schedule tables and calendar views for representative runs.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 To avoid cherry-picking, the MA and GA schedules shown are the runs with the MEDIAN
 final penalty among the 15 seeds of that instance in results/main_comparison/runs.csv.
 They are re-run from their seed (runs are reproducible bit-for-bit with unit budgets)

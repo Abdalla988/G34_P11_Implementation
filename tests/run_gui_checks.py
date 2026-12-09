@@ -72,7 +72,11 @@ def shot(name):
         subprocess.run(["import", "-window", "root", str(OUT / "screenshots" / f"{name}.png")],
                        check=True, capture_output=True)
     except Exception:
-        pass
+        try:                                    # Windows: use Pillow if it is installed
+            from PIL import ImageGrab
+            ImageGrab.grab().save(OUT / "screenshots" / f"{name}.png")
+        except Exception:
+            pass
 
 
 def check(tab, step, expected, ok, actual):

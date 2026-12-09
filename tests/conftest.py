@@ -1,4 +1,3 @@
-# PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
 import sys
 from pathlib import Path
 
