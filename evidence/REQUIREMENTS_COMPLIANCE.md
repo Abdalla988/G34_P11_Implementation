@@ -20,4 +20,4 @@ Checked against the Phase 2 Requirements checklist.
 | Git history shows every member's work | NOT met | all commits record AI generation; see CONTRIBUTIONS.md |
 | Appendix A (individual contributions) | Reconstructed proposed allocation, labelled as such | not a record of work performed |
 | Appendix B (meeting minutes) | No minutes exist; dated milestones listed instead | git_log.txt, DEVELOPMENT_TIMELINE.md |
-| Appendix D (AI declaration) | Completed truthfully; unsigned | approval date and the 9 Nov prompt are not recorded; signature table is blank |
+| Appendix D (AI declaration) | Completed truthfully; unsigned | written confirmation from the module leader supplied by the team on 9 Dec 2026; the 9 Nov prompt is not recorded; signature table is blank |
