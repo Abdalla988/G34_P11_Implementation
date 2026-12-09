@@ -99,4 +99,4 @@ tests/test_core.py::test_rank_roulette_matches_hand_calculation PASSED   [ 97%]
 tests/test_core.py::test_sus_gives_expected_copies PASSED                [ 98%]
 tests/test_core.py::test_every_selection_method_runs_and_is_reproducible PASSED [100%]
 
-============================= 91 passed in 12.02s ==============================
+============================= 91 passed in 11.22s ==============================

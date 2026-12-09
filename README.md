@@ -8,8 +8,8 @@ compares six methods on the same evaluator: a baseline schedule (Berger table), 
 constructor, backtracking search, random search, a genetic algorithm (GA) and a memetic
 algorithm (MA).
 
-Provenance: the code in this package was generated with Claude (Anthropic). This is
-declared in Appendix D of the Phase 2 report.
+Provenance: the code in this package was generated with Claude (Anthropic). See
+AI_PROVENANCE.md and Appendix D of the Phase 2 report.
 
 ## Install
 
