@@ -1,8 +1,5 @@
 """Constraint evaluation and fitness.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Hard constraints (each violation costs Weights.hard):
   H1 completeness   - every pair meets exactly once (SRR) or once each way (DRR)
   H2 team clash     - a team plays at most once in a round

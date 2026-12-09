@@ -1,8 +1,5 @@
 """Problem instance: teams, shared home grounds, venue blackouts and the match calendar.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Model (see documentation/problem_model.md for the full specification):
 - A double round-robin (DRR, default) or single round-robin (SRR) league with n teams.
 - Every team has a home ground. Some grounds are shared by two teams, which is the

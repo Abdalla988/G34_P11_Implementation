@@ -1,8 +1,5 @@
 """E1 - main comparison: Berger, Greedy, Backtracking, RandomSearch, GA and MA.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 Design
 - Instances: data/instances/league_n{8,12,16,20}_s{1,2}.json (8 instances).
 - Equal evaluation-unit budget per instance size for RandomSearch, GA and MA

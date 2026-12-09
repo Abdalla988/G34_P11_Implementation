@@ -1,7 +1,5 @@
 """Unit tests for the reference implementation.
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
 Run from the project root:  python -m pytest -q
 """
 import itertools

@@ -1,4 +1,3 @@
-# PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
 # Default GA settings used in the main comparison (EAConfig fields).
 [ea]
 population_size = 60

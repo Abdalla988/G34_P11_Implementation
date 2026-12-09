@@ -1,8 +1,5 @@
 """Delta-evaluated local search on time slots (the 'meme' of the memetic algorithm).
 
-PROVENANCE: AI-generated educational reference (Claude, Anthropic, November 2026).
-Not for submission as assessed student work.
-
 A slot move (one match to another slot) or slot swap (two matches of a round exchange
 slots) only changes the kick-off times of two or four teams in one round r. Every
 penalty term that can change is therefore local:
