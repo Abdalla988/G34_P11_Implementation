@@ -111,4 +111,4 @@ counted in evaluation units. Run times depend on the machine.
 
 Group 34 members are Abdelrahman Waheed (team leader), Abdalla Hassan, Abdelrahman Amr, Ali Amr and Malak Waleed.
 
-The project used generative AI. See Appendix D of the Phase 2 report.
+See Appendix D of the Phase 2 report for the tool-use declaration.

@@ -11,10 +11,10 @@ According to the submitting team member, Abdelrahman Waheed, Abdalla Hassan, Abd
 
 | Date | Work | Produced by | Record |
 |---|---|---|---|
-| 9 Nov 2026 | Python package tsched, unit tests, instances, experiments E1 to E5 and results | Generative AI (Claude Opus 5.5) | File dates in the project archive; Git commit 1; Appendix D |
-| 11 Nov 2026 | Phase 1 report draft | Generative AI (Claude Opus 5.5) | Phase 1 report, Appendix B |
-| 8 Dec 2026 | GUI, main.py, E6, E7, README, user manual, Phase 2 report draft | Generative AI (Claude Fable 5.2) | Git commit 2; Appendix D |
-| 9 Dec 2026 | Roulette-wheel selection, E8, automated GUI test, evidence folder | Generative AI (Claude Fable 5.2) | Git commits 3 to 6; Appendix D |
+| 9 Nov 2026 | Python package tsched, unit tests, instances, experiments E1 to E5 and results | Generative AI (see Appendix D) | File dates in the project archive; Git commit 1; Appendix D |
+| 11 Nov 2026 | Phase 1 report draft | Generative AI (see Appendix D) | Phase 1 report, Appendix B |
+| 8 Dec 2026 | GUI, main.py, E6, E7, README, user manual, Phase 2 report draft | Generative AI (see Appendix D) | Git commit 2; Appendix D |
+| 9 Dec 2026 | Roulette-wheel selection, E8, automated GUI test, evidence folder | Generative AI (see Appendix D) | Git commits 3 to 6; Appendix D |
 
 ## Team members
 

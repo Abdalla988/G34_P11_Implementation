@@ -14,4 +14,4 @@ Individual review sign-offs are pending. To record a completed review, identify 
 
 ## Team contribution statement
 
-Abdelrahman Waheed, Abdalla Hassan, Abdelrahman Amr, Ali Amr and Malak Waleed contributed equally to the project overall, according to the submitting member. The member disputes the Claude author attribution in the reconstructed history. The group has not identified an individual author for each historical change.
+Abdelrahman Waheed, Abdalla Hassan, Abdelrahman Amr, Ali Amr and Malak Waleed contributed equally to the project overall, according to the submitting member. The member disputes the AI author attribution in the reconstructed history. The group has not identified an individual author for each historical change.
